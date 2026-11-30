@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8B63YWKZSJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8B63YWKZSJ');
+</script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향</title>
+<meta name="description" content="1편의 반야수는 크기와 각도를 단일 단위로 보유하는 2차원 수이고, 곱셈에서 각도는 회전하고 크기는 로그 평행이동하며, 미분은 회전이다. 본 논문은 이 회전 장치에 짐벌락을 걸어 이원수(dual number)와 같은 효과를 얻는 짐벌락 장치를 제시한다. 이원수는 제곱하면 0이 되는 기호..."/>
+<meta name="keywords" content="이원수, 짐벌락, 생성원 축약, 복소 스텝 미분, 중앙차분, 정방향 모드 자동미분, 로그 미분, 분수 미분, 반야수, 정수 전용 추론, 활성값 조향, 조기 종료, GPU 없는 LLM, 한혁진, 반야"/>
+<meta name="author" content="Hyukjin Han"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html"/>
+<link rel="alternate" hreflang="ko" href="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html"/>
+<link rel="alternate" hreflang="en" href="https://ubmscoin.github.io/banya/report/ubms_ai/en/ubms_ai_3_en.html"/>
+<link rel="alternate" hreflang="x-default" href="https://ubmscoin.github.io/banya/report/ubms_ai/en/ubms_ai_3_en.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향"/>
+<meta property="og:description" content="1편의 반야수는 크기와 각도를 단일 단위로 보유하는 2차원 수이고, 곱셈에서 각도는 회전하고 크기는 로그 평행이동하며, 미분은 회전이다. 본 논문은 이 회전 장치에 짐벌락을 걸어 이원수(dual number)와 같은 효과를 얻는 짐벌락 장치를 제시한다. 이원수는 제곱하면 0이 되는 기호..."/>
+<meta property="og:url" content="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html"/>
+<meta property="og:site_name" content="반야 연구 시리즈"/>
+<meta property="og:locale" content="ko_KR"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="article:author" content="Hyukjin Han"/>
+<meta property="article:published_time" content="2026-11-30"/>
+<meta property="article:modified_time" content="2026-11-30"/>
+<meta property="article:section" content="Computer Science"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향"/>
+<meta name="twitter:description" content="1편의 반야수는 크기와 각도를 단일 단위로 보유하는 2차원 수이고, 곱셈에서 각도는 회전하고 크기는 로그 평행이동하며, 미분은 회전이다. 본 논문은 이 회전 장치에 짐벌락을 걸어 이원수(dual number)와 같은 효과를 얻는 짐벌락 장치를 제시한다. 이원수는 제곱하면 0이 되는 기호..."/>
+<meta name="citation_title" content="ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향"/>
+<meta name="citation_author" content="Hyukjin Han"/>
+<meta name="citation_pdf_url" content="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.pdf"/>
+<meta name="citation_doi" content="10.5281/zenodo.24667395"/>
+<meta name="citation_language" content="ko"/>
+<meta name="citation_publication_date" content="2026/11/30"/>
+<meta name="citation_date" content="2026/11/30"/>
+<meta name="citation_online_date" content="2026/11/30"/>
+<meta name="citation_year" content="2026"/>
+<meta name="citation_publisher" content="Zenodo"/>
+<meta name="citation_author_institution" content="Independent Researcher"/>
+<meta name="citation_author_email" content="bokkamsun@gmail.com"/>
+<meta name="citation_author_orcid" content="0009-0007-4132-1707"/>
+<meta name="citation_keywords" content="dual number; gimbal lock; generator contraction; complex-step derivative; central difference; forward-mode automatic differentiation; logarithmic derivative; fractional derivative; banya number; integer-only inference; activation steering; early exit"/>
+<meta name="citation_abstract_html_url" content="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html"/>
+<meta name="citation_public_url" content="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html"/>
+<meta name="date" content="2026-11-30"/>
+<meta name="last-modified" content="2026-11-30"/>
+<meta name="DC.title" content="ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향"/>
+<meta name="DC.creator" content="Hyukjin Han"/>
+<meta name="DC.date" content="2026-11-30"/>
+<meta name="DCTERMS.issued" content="2026-11-30"/>
+<meta name="DCTERMS.modified" content="2026-11-30"/>
+<meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.24667395"/>
+<meta name="DC.identifier" scheme="DCTERMS.URI" content="https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html"/>
+<meta name="DC.language" content="ko"/>
+<meta name="DC.type" content="Text"/>
+<meta name="DC.publisher" content="Zenodo"/>
+<meta name="DC.subject" content="dual number; gimbal lock; generator contraction; complex-step derivative; central difference; forward-mode automatic differentiation; logarithmic derivative; fractional derivative; banya number; integer-only inference; activation steering; early exit"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향",
+  "name": "ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Person",
+    "name": "Hyukjin Han",
+    "identifier": "https://orcid.org/0009-0007-4132-1707",
+    "email": "bokkamsun@gmail.com",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Independent Researcher"
+    }
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "keywords": "dual number; gimbal lock; generator contraction; complex-step derivative; central difference; forward-mode automatic differentiation; logarithmic derivative; fractional derivative; banya number; integer-only inference; activation steering; early exit",
+  "description": "1편의 반야수는 크기와 각도를 단일 단위로 보유하는 2차원 수이고, 곱셈에서 각도는 회전하고 크기는 로그 평행이동하며, 미분은 회전이다. 본 논문은 이 회전 장치에 짐벌락을 걸어 이원수(dual number)와 같은 효과를 얻는 짐벌락 장치를 제시한다. 이원수는 제곱하면 0이 되는 기호...",
+  "url": "https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.html",
+  "isPartOf": "ubms ai 시리즈",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://ubmscoin.github.io/banya/report/ubms_ai/ubms_ai_3_kr.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.24667395",
+  "identifier": "https://doi.org/10.5281/zenodo.24667395",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo"
+  }
+}
+</script>
+</head>
+<body>
+<article>
+<h1>ubms ai 3: 짐벌락 장치 - 반야수 회전을 고정시켜 얻는 이원수 미분과 GPU 없는 LLM 조향</h1>
+<p><strong>저자:</strong> 한혁진 (Hyukjin Han) - 독립 연구자, 경기도 화성, 대한민국; bokkamsun@gmail.com</p>
+<h2>초록</h2>
+<p>1편의 반야수는 크기와 각도를 단일 단위로 보유하는 2차원 수이고, 곱셈에서 각도는 회전하고 크기는 로그 평행이동하며, 미분은 회전이다. 본 논문은 이 회전 장치에 짐벌락을 걸어 이원수(dual number)와 같은 효과를 얻는 짐벌락 장치를 제시한다. 이원수는 제곱하면 0이 되는 기호 ε을 포함하는 수로 1873년 클리퍼드가 도입했고, 오늘날 정방향 모드 자동미분의 기반이다. 본 논문에서 이원수는 실수 두 칸의 별도 산술이 아니라 1편 반야수 두 개의 레인 덧셈과 고정으로 얻어진다. 첫째, 복소수와 이원수를 2×2 행렬로 전개하면 차이는 회전 생성원의 되돌림 성분 -κ 하나다. 이 성분이 0으로 고정되어 생성원 행렬의 랭크가 2에서 1로 강하하는 사건을 짐벌락으로 정의한다. 둘째, κ &gt; 0인 칸은 재척도로 모두 복소수와 같아지며 그 칸의 미분은 스텝 h√κ의 복소 스텝이고, κ &lt; 0인 칸의 미분은 중앙차분이다. 스텝 절단 오차는 κh²으로만 등장한다. κ = 0은 재척도로 도달할 수 없고 극한으로만 도달하는 유일한 칸이며, 절단 오차가 0인 유일한 칸이다. 정수 환경에서 미분 칸이 값과 눈금을 공유하면 복소 스텝의 분해능과 절단 오차가 상충하고, 자기 눈금을 가지면 되돌림 항이 반올림으로 소멸해 고정에 도달한다. 정수 환경에서 회전 장치로 미분을 얻는 형태는 어느 경우든 고정이다. 셋째, 회전 후 고정한 각도 위치에는 로그 미분이 잔존한다. 1편 반야수 두 개를 한 레지스터에 적재하고 둘째 반야수의 각도 레인을 순환에서 포화로 전환하면 곱셈 경로가 고정되고, 성분 복원의 프로젝션 교체와 선형 쌍 경로의 되돌림 항 생략이 나머지 고정이다. 넷째, 같은 레지스터의 열린 각도 칸은 이원수로 구현할 수 없는 분수 미분을 수행한다. 분수 미분은 함수 전체에 의존하는 비국소 연산이고, 열린 칸은 푸리에 계수마다 반야수 곱셈 한 번(크기 칸과 각도 칸의 덧셈)으로 이를 수행하며, 차수는 각도 칸의 정수 하나로 지정한다. 다섯째, 이 장치로 조향 세기 하나의 미분을 같은 순전파에서 얻어 토큰마다 세기를 뉴턴법 1회 갱신으로 조절하는 실시간 조향, 답 로짓 차를 그 미분으로 나눈 뒤집힘 거리로 사고 모드의 종료를 판단하는 기법, 반야수 엔진 위의 층별 비트 배정을 제시한다.</p>
+<p><a href="ubms_ai_3_kr.pdf" target="_blank" rel="noopener">PDF 전문 보기</a></p>
+<p><strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24667395" target="_blank" rel="noopener">10.5281/zenodo.24667395</a></p>
+<p><strong>발행일:</strong> 2026-11-30; <strong>최종 수정:</strong> 2026-11-30</p>
+<p><a href="en/ubms_ai_3_en.html">English version</a></p>
+</article>
+</body>
+</html>
